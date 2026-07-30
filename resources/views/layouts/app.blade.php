@@ -1,156 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>
-        @yield('title', 'Ecommerce')
+        @yield('title', config('app.name', 'Ecommerce'))
     </title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+
+    <!-- Fonts -->
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
 
     <link
+        href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap"
         rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    >
+    />
 
-    <style>
 
-        body {
-            background: #f8f9fa;
-            font-family: Arial, sans-serif;
-        }
+    <!-- Scripts -->
 
-        .navbar {
-            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-        }
-
-        .hero {
-            min-height: 500px;
-            display: flex;
-            align-items: center;
-            background:
-                linear-gradient(
-                    rgba(0,0,0,.55),
-                    rgba(0,0,0,.55)
-                ),
-                url('https://images.unsplash.com/photo-1441986300917-64674bd600d8')
-                center/cover;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-        }
-
-        .product-card {
-            border: none;
-            border-radius: 18px;
-            overflow: hidden;
-            transition: .3s;
-        }
-
-        .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0,0,0,.12);
-        }
-
-        .product-card img {
-            height: 240px;
-            object-fit: cover;
-        }
-
-        .category-card {
-            border: none;
-            border-radius: 18px;
-            transition: .3s;
-        }
-
-        .category-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .section-title {
-            font-weight: 800;
-        }
-
-        .btn-primary {
-            border-radius: 30px;
-            padding: 10px 25px;
-        }
-
-        footer {
-            background: #111827;
-            color: white;
-        }
-
-    </style>
-
-    @stack('styles')
+    @vite([
+        'resources/css/app.css',
+        'resources/js/app.js'
+    ])
 
 </head>
 
-<body>
 
-    @include('partials.navbar')
+<body class="font-sans antialiased">
 
-    @if(session('success'))
+    <div class="min-h-screen bg-gray-100">
 
-        <div class="container mt-3">
 
-            <div class="alert alert-success alert-dismissible fade show">
+        <!-- Navigation -->
 
-                {{ session('success') }}
+        @include('layouts.navigation')
 
-                <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert">
-                </button>
 
-            </div>
+        <!-- Page Heading -->
 
-        </div>
+        @isset($header)
 
-    @endif
+            <header class="bg-white shadow">
 
-    @if(session('error'))
+                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
 
-        <div class="container mt-3">
+                    {{ $header }}
 
-            <div class="alert alert-danger alert-dismissible fade show">
+                </div>
 
-                {{ session('error') }}
+            </header>
 
-                <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert">
-                </button>
+        @endisset
 
-            </div>
 
-        </div>
+        <!-- Page Content -->
 
-    @endif
+        <main>
 
-    @yield('content')
+            @yield('content')
 
-    @include('partials.footer')
+        </main>
 
-    <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-    </script>
 
-    @stack('scripts')
+    </div>
 
 </body>
 
